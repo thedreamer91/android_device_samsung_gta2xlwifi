@@ -103,7 +103,6 @@ PRODUCT_COPY_FILES += \
     $(RADIO_PATH)/proprietary/radio/qcril_database/upgrade/9_version_update_ecc_table.sql:$(TARGET_COPY_OUT_VENDOR)/radio/qcril_database/upgrade/9_version_update_ecc_table.sql \
     $(RADIO_PATH)/init/init.radio.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.radio.rc
 
-DEVICE_MANIFEST_FILE += $(RADIO_PATH)/vintf/radio.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml
