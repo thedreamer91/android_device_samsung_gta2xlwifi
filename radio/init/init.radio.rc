@@ -3,6 +3,8 @@ on post-fs-data
     mkdir /data/vendor/radio 0770 system radio
     mkdir /data/vendor/netmgr 0770 radio radio
     mkdir /data/vendor/netmgr/recovery 0770 radio radio
+    write /data/vendor/netmgr/recovery/recovery_info ""
+    chown radio radio /data/vendor/netmgr/recovery/recovery_info
     mkdir /data/vendor/modem_config 0570 radio root
     write /data/vendor/radio/copy_complete 0
     chown radio radio /data/vendor/radio/copy_complete
@@ -14,6 +16,13 @@ on post-fs-data
     chown radio radio /data/vendor/radio/prebuilt_db_support
     chmod 0400 /data/vendor/radio/prebuilt_db_support
     write /data/vendor/radio/copy_complete 1
+
+on boot
+    # netmgrd daemon socket area
+    mkdir /dev/socket/netmgr 0750 radio radio
+    # TCP buffer ceilings (from FP3 netmgrd.rc)
+    write /proc/sys/net/core/rmem_max  16777216
+    write /proc/sys/net/core/wmem_max  8388608
 
 service vendor.qcrild /vendor/bin/hw/qcrild
     class main
