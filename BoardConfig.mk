@@ -234,3 +234,6 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Radio bring-up
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# system.prop overrides dalvik.vm.madvise.* from runtime_libart.mk
+BUILD_BROKEN_DUP_SYSPROP := true
