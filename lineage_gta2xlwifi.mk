@@ -15,14 +15,14 @@
 # Inherit from those products, Most specific first.
 ZYGOTE_FORCE_64 := true
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_o_mr1.mk)
 
 # Inherit from gta2xlwifi device.
 $(call inherit-product, device/samsung/gta2xlwifi/device.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
+$(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
 
 # Google apps
 #$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
