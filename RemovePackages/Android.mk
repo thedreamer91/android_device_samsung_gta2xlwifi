@@ -8,12 +8,8 @@ LOCAL_OVERRIDES_PACKAGES := \
     DeviceAsWebcam \
     DeviceDiagnostics \
     DynamicSystemInstallationService \
-    MmsService \
     SecureElement \
-    SimAppDialog \
-    TeleService \
-    Telecom \
-    TelephonyProvider
+    rild
 LOCAL_UNINSTALLABLE_MODULE := true
 LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_SRC_FILES := /dev/null
