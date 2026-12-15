@@ -15,7 +15,7 @@ $(INSTALLED_BOOTIMAGE_TARGET): $(MKBOOTIMG) $(INTERNAL_BOOTIMAGE_FILES) $(BOOTIM
 	$(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE))
 
 ## Recovery Image (dummy placeholder - using TWRP externally)
-$(INSTALLED_RECOVERYIMAGE_TARGET):
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(INTERNAL_RECOVERY_RAMDISK_FILES_TIMESTAMP)
 	$(call pretty,"Target recovery image (placeholder): $@")
 	$(hide) mkdir -p $(dir $@)
 	$(hide) touch $@
