@@ -61,3 +61,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     device/samsung/gta2xlwifi/gnss/izat/libizat_core.so:$(TARGET_COPY_OUT_VENDOR)/lib64/izat/libizat_core.so \
     device/samsung/gta2xlwifi/gnss/izat/libizat_client_api.so:$(TARGET_COPY_OUT_VENDOR)/lib64/izat/libizat_client_api.so
+
+# xtra-daemon is exec'd by loc_launcher after setuid/capset (AT_SECURE), so
+# LD_LIBRARY_PATH is ignored; it carries DT_RUNPATH=/vendor/lib64/izat instead
+# (set with prebuilts/extract-tools patchelf-0_17_2).
