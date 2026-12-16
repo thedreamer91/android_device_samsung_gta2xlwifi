@@ -1,0 +1,2 @@
+# netd probes mlock at startup; not needed for operation
+dontaudit netd self:capability ipc_lock;

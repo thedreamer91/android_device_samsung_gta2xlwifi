@@ -89,7 +89,6 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.rild.libpath=/vendor/lib64/libril-qc-qmi-1.so \
-    rild.libpath=/vendor/lib64/libril-qc-qmi-1.so \
     persist.radio.multisim.config=ssss \
     persist.vendor.radio.multisim.config=ssss \
     ro.vendor.use_data_netmgrd=true \

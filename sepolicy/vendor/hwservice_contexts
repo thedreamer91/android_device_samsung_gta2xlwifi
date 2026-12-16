@@ -4,3 +4,6 @@ vendor.dolby.hardware.dms::IDms                              u:object_r:hal_dms_
 # Trustonic TEE
 vendor.trustonic.tee::ITee                                   u:object_r:hal_tee_hwservice:s0
 vendor.trustonic.teeregistry::ITeeRegistry                   u:object_r:hal_tee_hwservice:s0
+
+# Samsung GNSS extension (looked up by the GNSS HAL)
+vendor.samsung.hardware.gnss::ISehGnss                       u:object_r:hal_gnss_hwservice:s0
