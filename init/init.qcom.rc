@@ -858,6 +858,7 @@ service loc_launcher /system/vendor/bin/loc_launcher
     class late_start
     user gps
     group gps
+    setenv LD_LIBRARY_PATH /vendor/lib64/izat
 
 on property:crypto.driver.load=1
      insmod /system/lib/modules/qce.ko

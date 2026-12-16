@@ -53,3 +53,11 @@ PRODUCT_PACKAGES += \
     android.hardware.gnss.visibility_control@1.0.vendor \
     libwpa_client \
     android.hardware.health@2.1.vendor
+
+# XTRA: libizat_core / libizat_client_api are not part of the FP3 image.
+# Samsung (M11) 64-bit copies, kept out of the default search path and
+# exposed only to loc_launcher's children (xtra-daemon & co.) via
+# LD_LIBRARY_PATH, so the GNSS HAL process never loads them.
+PRODUCT_COPY_FILES += \
+    device/samsung/gta2xlwifi/gnss/izat/libizat_core.so:$(TARGET_COPY_OUT_VENDOR)/lib64/izat/libizat_core.so \
+    device/samsung/gta2xlwifi/gnss/izat/libizat_client_api.so:$(TARGET_COPY_OUT_VENDOR)/lib64/izat/libizat_client_api.so
