@@ -179,11 +179,6 @@ PRODUCT_PACKAGES += \
 
 # GPS
 PRODUCT_PACKAGES += \
-    android.hardware.gnss@2.1-impl-qti \
-    android.hardware.gnss@2.1-service-qti \
-    libbatching \
-    libgeofencing \
-    libgnss \
     libwifi-hal-ctrl \
     libsemnativecarrierfeature
 
@@ -334,3 +329,4 @@ PRODUCT_COPY_FILES += \
 
 # Radio (FP3 qcrild + netmgrd)
 $(call inherit-product, device/samsung/gta2xlwifi/radio/radio.mk)
+$(call inherit-product, device/samsung/gta2xlwifi/gnss/gnss.mk)
