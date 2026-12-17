@@ -598,8 +598,13 @@
     </path>
 
     <path name="voice-call">
-        <ctl name="QUIN_MI2S_RX_Voice Mixer CSVoice" value="1" />
-        <ctl name="Voice_Tx Mixer QUIN_MI2S_TX_Voice" value="1" />
+        <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="1" />
+        <ctl name="VoiceMMode1_Tx Mixer QUIN_MI2S_TX_MMode1" value="1" />
+    </path>
+
+    <path name="voice-call speaker">
+        <ctl name="PRI_TDM_RX_0_Voice Mixer VoiceMMode1" value="1" />
+        <ctl name="VoiceMMode1_Tx Mixer QUIN_MI2S_TX_MMode1" value="1" />
     </path>
 
     <path name="voice-call bt-sco">
@@ -2799,4 +2804,16 @@
     <path name="dummy">
     </path>
 
+
+    <path name="voice-dmic-ef">
+        <path name="main-mic" />
+        <ctl name="Mono ADC Left Capture Volume" value="47"/>
+        <ctl name="Mono ADC Right Capture Volume" value="47"/>
+    </path>
+
+    <path name="voice-speaker-dmic-ef">
+        <path name="main-mic" />
+        <ctl name="Mono ADC Left Capture Volume" value="57"/>
+        <ctl name="Mono ADC Right Capture Volume" value="57"/>
+    </path>
 </mixer>
