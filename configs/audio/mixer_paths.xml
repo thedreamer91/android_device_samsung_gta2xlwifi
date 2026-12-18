@@ -190,6 +190,7 @@
     <ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="0" />
     <ctl name="VoiceMMode1_Tx Mixer QUIN_MI2S_TX_MMode1" value="0" />
     <ctl name="PRI_TDM_RX_0_Voice Mixer VoiceMMode1" value="0" />
+    <ctl name="SPKUR TFA Earpiece Mode" value="0" />
     <!-- Multimode Voice1 end -->
 
     <!-- Multimode Voice2 -->
@@ -1264,8 +1265,10 @@
         <ctl name="DAC1 Playback Volume" value="169 169"/>
     </path>
 
+    <!-- No receiver: in-call earpiece uses only the upper speakers -->
     <path name="voice-handset">
-        <path name="handset" />
+        <path name="speaker" />
+        <ctl name="SPKUR TFA Earpiece Mode" value="1" />
     </path>
 
     <path name="handset-lf">
