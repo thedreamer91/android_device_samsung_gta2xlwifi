@@ -30,7 +30,7 @@ $(call inherit-product, vendor/lineage/config/common_full_tablet.mk)
 # Set those variables here to overwrite the inherited values.
 PRODUCT_NAME := lineage_gta2xlwifi
 PRODUCT_DEVICE := gta2xlwifi
-PRODUCT_MODEL := SM-T590
+PRODUCT_MODEL := SM-T595
 PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
