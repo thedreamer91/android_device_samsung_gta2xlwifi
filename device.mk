@@ -328,5 +328,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json
 
 # Radio (FP3 qcrild + netmgrd)
+# Vibrator (gpio-leds "vibrator" with transient trigger)
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.legacy \
+    vibrator.default
+
 $(call inherit-product, device/samsung/gta2xlwifi/radio/radio.mk)
 $(call inherit-product, device/samsung/gta2xlwifi/gnss/gnss.mk)

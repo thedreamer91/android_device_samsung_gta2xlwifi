@@ -405,3 +405,8 @@ firmware_directories /vendor/firmware_mnt/image/ /vendor/firmware-modem/image/
 /sys/class/graphics/fb0     modes                    0664    system  graphics
 /sys/class/graphics/fb0     mode                     0664    system  graphics
 /sys/class/graphics/fb0     msm_cmd_autorefresh_en   0664    system  graphics
+
+# Vibrator (gpio-leds, transient trigger)
+/sys/devices/platform/soc/soc:vibrator-gpio/leds/vibrator activate 0660 system system
+/sys/devices/platform/soc/soc:vibrator-gpio/leds/vibrator duration 0660 system system
+/sys/devices/platform/soc/soc:vibrator-gpio/leds/vibrator state    0660 system system

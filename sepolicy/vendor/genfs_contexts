@@ -27,3 +27,5 @@ genfscon sysfs /devices/platform/soc/soc:qcom,mdss_wb_panel/extcon u:object_r:sy
 genfscon sysfs /devices/virtual/input/input6 u:object_r:sysfs_doze:s0
 
 genfscon sysfs /devices/virtual/camera/flash u:object_r:sysfs_camera_flash:s0
+
+genfscon sysfs /devices/platform/soc/soc:vibrator-gpio/leds/vibrator u:object_r:sysfs_leds:s0
