@@ -1,0 +1,47 @@
+From b8c6620fb467be19528b300faf16f44e5a283064 Mon Sep 17 00:00:00 2001
+From: builder <builder@localhost>
+Date: Fri, 18 Dec 2026 14:15:50 +0100
+Subject: [PATCH 1/2] GsmCdmaCallTracker: gta2xl: refuse non-emergency calls
+ shortly after boot
+
+Change-Id: Id31c3f3faca3ef0e4932eb62890a7ee0f1aec989
+---
+ .../internal/telephony/GsmCdmaCallTracker.java       | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java b/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
+index 01eb36c..5abba97 100644
+--- a/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
++++ b/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
+@@ -28,6 +28,7 @@ import android.os.Handler;
+ import android.os.Message;
+ import android.os.Registrant;
+ import android.os.RegistrantList;
++import android.os.SystemClock;
+ import android.sysprop.TelephonyProperties;
+ import android.telecom.TelecomManager;
+ import android.telephony.CellLocation;
+@@ -598,9 +599,20 @@ public class GsmCdmaCallTracker extends CallTracker {
+      * {@link CallStateException} if there is an issue.
+      * @throws CallStateException
+      */
++    // gta2xl LTE (Samsung modem + ported vendor RIL): right after boot the modem
++    // accepts MO calls but sends no call progress indications, so the RIL
++    // holds the DIAL response for 72 s. Refuse non-emergency calls until the
++    // modem has had time to settle.
++    private static final long MIN_DIAL_UPTIME_MS = 130 * 1000;
++
+     public void checkForDialIssues(boolean isEmergencyCall) throws CallStateException {
+         boolean disableCall = TelephonyProperties.disable_call().orElse(false);
+ 
++        if (!isEmergencyCall && "gta2xlwifi".equals(Build.DEVICE)
++                && SystemClock.elapsedRealtime() < MIN_DIAL_UPTIME_MS) {
++            throw new CallStateException(CallStateException.ERROR_OUT_OF_SERVICE,
++                    "Modem still initializing after boot");
++        }
+         if (mCi.getRadioState() != TelephonyManager.RADIO_POWER_ON) {
+             throw new CallStateException(CallStateException.ERROR_POWER_OFF,
+                     "Modem not powered");
+-- 
+2.43.0
+

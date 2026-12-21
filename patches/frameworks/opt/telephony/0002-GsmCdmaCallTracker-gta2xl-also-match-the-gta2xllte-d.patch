@@ -1,0 +1,28 @@
+From 5ca1bfa90e327cdab6ef691d25661bf38bcd4cf4 Mon Sep 17 00:00:00 2001
+From: builder <builder@localhost>
+Date: Mon, 21 Dec 2026 14:04:07 +0100
+Subject: [PATCH 2/2] GsmCdmaCallTracker: gta2xl: also match the gta2xllte
+ device name
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Change-Id: I02bcc76256ea89afc4e0a7d557ae3cab8d3b1e6d
+---
+ src/java/com/android/internal/telephony/GsmCdmaCallTracker.java | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java b/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
+index 5abba97..f0ec676 100644
+--- a/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
++++ b/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
+@@ -608,7 +608,7 @@ public class GsmCdmaCallTracker extends CallTracker {
+     public void checkForDialIssues(boolean isEmergencyCall) throws CallStateException {
+         boolean disableCall = TelephonyProperties.disable_call().orElse(false);
+ 
+-        if (!isEmergencyCall && "gta2xlwifi".equals(Build.DEVICE)
++        if (!isEmergencyCall && ("gta2xlwifi".equals(Build.DEVICE) || "gta2xllte".equals(Build.DEVICE))
+                 && SystemClock.elapsedRealtime() < MIN_DIAL_UPTIME_MS) {
+             throw new CallStateException(CallStateException.ERROR_OUT_OF_SERVICE,
+                     "Modem still initializing after boot");
+-- 
+2.43.0
+
