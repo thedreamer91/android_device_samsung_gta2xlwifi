@@ -36,6 +36,7 @@ PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="gta2xlwifixx-user 10 QP1A.190711.020 T590XXS3CUK1 release-keys" \
-    BuildFingerprint="samsung/gta2xlwifixx/gta2xlwifi:10/QP1A.190711.020/T590XXS3CUK1:user/release-keys" \
-    DeviceProduct=gta2xlwifi
+    BuildDesc="gta2xlltexx-user 10 QP1A.190711.020 T595XXU4CVG4 release-keys" \
+    BuildFingerprint="samsung/gta2xlltexx/gta2xllte:10/QP1A.190711.020/T595XXU4CVG4:user/release-keys" \
+    DeviceName=gta2xllte \
+    DeviceProduct=gta2xlltexx
