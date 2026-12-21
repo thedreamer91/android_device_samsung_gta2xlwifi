@@ -330,7 +330,7 @@ PRODUCT_COPY_FILES += \
 # Radio (FP3 qcrild + netmgrd)
 # Vibrator (gpio-leds "vibrator" with transient trigger)
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.legacy \
+    android.hardware.vibrator-service.gta2xl \
     vibrator.default
 
 $(call inherit-product, device/samsung/gta2xlwifi/radio/radio.mk)

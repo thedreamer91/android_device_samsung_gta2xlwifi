@@ -135,3 +135,6 @@
 
 # Audio rotation
 /vendor/bin/set-audio-rotation    u:object_r:set_audio_rotation_exec:s0
+
+# Vibrator
+/(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.gta2xl  u:object_r:hal_vibrator_default_exec:s0
