@@ -138,3 +138,6 @@
 
 # Vibrator
 /(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.gta2xl  u:object_r:hal_vibrator_default_exec:s0
+
+# YAS539 magnetometer calibration (libyasalgo)
+/data/vendor/yas_lib(/.*)?                    u:object_r:sensors_vendor_data_file:s0

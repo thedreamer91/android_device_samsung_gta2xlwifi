@@ -20,3 +20,6 @@ allow hal_sensors_default sysfs:file { getattr open read write };
 r_dir_file(hal_sensors_default, efs_file)
 r_dir_file(hal_sensors_default, sec_poc_file)
 
+# YAS539 magnetometer calibration in /data/vendor/yas_lib
+allow hal_sensors_default sensors_vendor_data_file:dir create_dir_perms;
+allow hal_sensors_default sensors_vendor_data_file:file create_file_perms;

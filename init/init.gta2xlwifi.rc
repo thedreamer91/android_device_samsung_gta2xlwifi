@@ -44,7 +44,7 @@ on boot
     chmod 0440 /sys/class/lcd/panel/poc_info
 
 # Magnetic sensor YAS539 lib
-    mkdir /data/system/yas_lib 0770 system system
+    mkdir /data/vendor/yas_lib 0770 system system
 
 # Accelerometer Sensor
     chown system radio /sys/class/sensors/accelerometer_sensor/name
