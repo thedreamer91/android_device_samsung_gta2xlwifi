@@ -1,0 +1,43 @@
+From d36a4f0351041f5061fcb7fce7b8a4e28c379352 Mon Sep 17 00:00:00 2001
+From: android <android@localhost>
+Date: Tue, 22 Dec 2026 13:44:04 +0100
+Subject: [PATCH] GsmCdmaCallTracker: gta2xl: make the post-boot call delay
+ adjustable
+
+persist.radio.gta2xl_dial_delay overrides the 130 s delay, in seconds
+(0 turns it off), so the modem's post-boot behaviour can be tested
+without a rebuild. The default is unchanged.
+
+Change-Id: I6e77dca0fd57be191a76596d28bd3c0c33b2589f
+---
+ .../android/internal/telephony/GsmCdmaCallTracker.java   | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java b/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
+index f0ec676..3535d98 100644
+--- a/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
++++ b/src/java/com/android/internal/telephony/GsmCdmaCallTracker.java
+@@ -604,12 +604,19 @@ public class GsmCdmaCallTracker extends CallTracker {
+     // holds the DIAL response for 72 s. Refuse non-emergency calls until the
+     // modem has had time to settle.
+     private static final long MIN_DIAL_UPTIME_MS = 130 * 1000;
++    // Override in seconds for testing (0 turns the check off).
++    private static final String PROP_MIN_DIAL_UPTIME = "persist.radio.gta2xl_dial_delay";
++
++    private static long getMinDialUptimeMs() {
++        long s = android.os.SystemProperties.getLong(PROP_MIN_DIAL_UPTIME, -1);
++        return s >= 0 ? s * 1000 : MIN_DIAL_UPTIME_MS;
++    }
+ 
+     public void checkForDialIssues(boolean isEmergencyCall) throws CallStateException {
+         boolean disableCall = TelephonyProperties.disable_call().orElse(false);
+ 
+         if (!isEmergencyCall && ("gta2xlwifi".equals(Build.DEVICE) || "gta2xllte".equals(Build.DEVICE))
+-                && SystemClock.elapsedRealtime() < MIN_DIAL_UPTIME_MS) {
++                && SystemClock.elapsedRealtime() < getMinDialUptimeMs()) {
+             throw new CallStateException(CallStateException.ERROR_OUT_OF_SERVICE,
+                     "Modem still initializing after boot");
+         }
+-- 
+2.43.0
+
