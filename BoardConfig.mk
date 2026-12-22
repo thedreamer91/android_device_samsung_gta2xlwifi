@@ -14,6 +14,15 @@
 
 # inherit from the proprietary version
 -include vendor/samsung/gta2xlwifi/BoardConfigVendor.mk
+
+# Boot animation with the version and build id, made by
+# bootanimation/gen-bootanimation.sh before the build (see ~/build.sh)
+ifneq ($(TARGET_UNOFFICIAL_BUILD_ID),)
+ifneq ($(wildcard device/samsung/gta2xlwifi/bootanimation/generated/bootanimation-$(TARGET_UNOFFICIAL_BUILD_ID).zip),)
+TARGET_BOOTANIMATION := device/samsung/gta2xlwifi/bootanimation/generated/bootanimation-$(TARGET_UNOFFICIAL_BUILD_ID).zip
+endif
+endif
+
 DEVICE_PATH := device/samsung/gta2xlwifi
 BUILD_TOP := $(shell pwd)
 
