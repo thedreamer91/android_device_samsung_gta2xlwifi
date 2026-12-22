@@ -14,6 +14,10 @@
 
 # Inherit from those products, Most specific first.
 ZYGOTE_FORCE_64 := true
+# Name the LTE variant in the LineageOS version and the zip name.
+# The build target stays gta2xlwifi; only the label changes.
+LINEAGE_BUILD := gta2xllte
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_o_mr1.mk)
