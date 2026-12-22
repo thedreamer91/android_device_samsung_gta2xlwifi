@@ -335,3 +335,8 @@ PRODUCT_PACKAGES += \
 
 $(call inherit-product, device/samsung/gta2xlwifi/radio/radio.mk)
 $(call inherit-product, device/samsung/gta2xlwifi/gnss/gnss.mk)
+
+# OTA updates: the Updater app reads the list of builds from the
+# SM-T595-LTE repository instead of download.lineageos.org
+PRODUCT_SYSTEM_PROPERTIES += \
+    lineage.updater.uri=https://raw.githubusercontent.com/thedreamer91/SM-T595-LTE/main/ota/gta2xllte.json
