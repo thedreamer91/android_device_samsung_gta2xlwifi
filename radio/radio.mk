@@ -93,7 +93,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.radio.multisim.config=ssss \
     ro.vendor.use_data_netmgrd=true \
     persist.vendor.data.mode=concurrent \
-    persist.data.netmgrd.qos.enable=true \
     ro.telephony.default_network=9 \
     telephony.lteOnCdmaDevice=0 \
     ro.telephony.iwlan_operation_mode=legacy \

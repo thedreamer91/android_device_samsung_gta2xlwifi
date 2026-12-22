@@ -14,3 +14,6 @@ allow qti_init_shell sysfs:file write;
 
 # init.qcom.post_boot.sh: memory tuning (dirty ratios, extra_free_kbytes)
 allow qti_init_shell { proc_dirty proc_dirty_ratio proc_extra_free_kbytes }:file w_file_perms;
+
+# post_boot writes swappiness=160, which the 4.9 kernel rejects anyway
+dontaudit qti_init_shell proc_swappiness:file write;
