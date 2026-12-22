@@ -15,8 +15,6 @@
      limitations under the License.
 -->
 <resources>
-    <bool name="config_hideRecoveryUpdate">true</bool>
-
     <!-- Point the "Recent changes" and "Report issues" buttons at the LTE build -->
     <string name="menu_changelog_url" translatable="false">https://github.com/thedreamer91/SM-T595-LTE/releases</string>
     <string name="report_issue_url" translatable="false">https://xdaforums.com/t/rom-unofficial-17-lineageos-24-0-64-bit-for-galaxy-tab-a-10-5-2018-sm-t595.4813763/</string>
